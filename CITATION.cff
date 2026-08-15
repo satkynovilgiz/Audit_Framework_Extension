@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both papers below."
+title: "Auditing Algorithmic Amplification: Reference Implementation"
+authors:
+  - family-names: "Satkynov"
+    given-names: "Ilgiz"
+    email: satkynovilgiz2008@gmail.com
+  - family-names: "Abdyrasulova"
+    given-names: "Bayan"
+    email: Baanabdyrasulova@gmail.com
+  - family-names: "Kruchenko"
+    given-names: "Ivan"
+    email: ivankrutchenko@gmail.com
+version: 1.0.0
+date-released: "2026-08-09"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Engagement as Objective: How the Mathematics of Recommendation Algorithms Systematically Favor Extremity"
+  authors:
+    - family-names: "Satkynov"
+      given-names: "Ilgiz"
+    - family-names: "Abdyrasulova"
+      given-names: "Bayan"
+    - family-names: "Kruchenko"
+      given-names: "Ivan"
+  year: 2026
+references:
+  - type: article
+    title: "Auditing the Objective: A Multi-Objective Bandit Framework and Reproducible Audit Protocol for Engagement-Based Recommendation Systems"
+    authors:
+      - family-names: "Satkynov"
+        given-names: "Ilgiz"
+      - family-names: "Abdyrasulova"
+        given-names: "Bayan"
+      - family-names: "Kruchenko"
+        given-names: "Ivan"
+    year: 2026
+    notes: "Technical extension to the preferred-citation paper."

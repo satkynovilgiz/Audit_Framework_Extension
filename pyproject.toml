@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amplification-audit"
+version = "1.0.0"
+description = "Reference implementation of the multi-objective bandit and Pareto-optimal audit framework from \"Engagement as Objective\" / \"Auditing the Objective\""
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Ilgiz Satkynov", email = "satkynovilgiz2008@gmail.com" },
+  { name = "Bayan Abdyrasulova", email = "Baanabdyrasulova@gmail.com" },
+  { name = "Ivan Kruchenko", email = "ivankrutchenko@gmail.com" },
+]
+dependencies = [
+  "numpy>=1.24",
+  "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

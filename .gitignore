@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated figures (regenerate with scripts/run_all.py)
+figures/*.png
+!figures/.gitkeep
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+src/*.egg-info/
