@@ -1,0 +1,107 @@
+# Audit Case Study: Publicly Disclosed Ranking Architecture (X / Twitter)
+# Evaluated against the 22-item, 5-domain audit protocol.
+
+domains:
+  - id: A
+    name: "Objective Disclosure"
+    items:
+      - id: A1
+        question: "Has the platform disclosed the full list of engagement signals (clicks, replies, watch time, etc.) that enter its ranking score, and their relative weights?"
+        data_required: "Public documentation / regulatory filing"
+        status: verified_satisfied
+      - id: A2
+        question: "Are negative signals (blocks, mutes, reports, 'not interested') included in the scalarized objective, and at what relative weight versus positive signals?"
+        data_required: "Public documentation"
+        status: verified_satisfied
+      - id: A3
+        question: "Is there an independent quality or accuracy term (Q_hat) in the ranking objective, and is its estimator architecturally independent of the engagement predictor?"
+        data_required: "Model documentation / architecture disclosure"
+        status: unable_to_verify
+      - id: A4
+        question: "Is there an explicit outrage or moral-emotional-language term (O_hat), and what features does it draw on?"
+        data_required: "Model documentation"
+        status: verified_unsatisfied
+
+  - id: B
+    name: "Constraint Verification"
+    items:
+      - id: B1
+        question: "Does the platform disclose an extremity-concentration bound eps_max (or equivalent), and over what rolling window is it computed?"
+        data_required: "Public documentation"
+        status: verified_unsatisfied
+      - id: B2
+        question: "Recomputing the realized high-outrage impression rate directly from logged impression data: does it in fact stay at or below the disclosed eps_max?"
+        data_required: "Impression-level logs"
+        status: unable_to_verify
+      - id: B3
+        question: "Where the platform uses a scalarized penalty rather than a hard filter, has it disclosed the empirical engagement-extremity tradeoff curve rather than only the chosen operating point?"
+        data_required: "Public documentation / requested disclosure"
+        status: verified_unsatisfied
+      - id: B4
+        question: "Is the quality estimator Q_hat applied retroactively to already-distributed content as corroborating information accumulates, or only to future ranking decisions?"
+        data_required: "Model documentation"
+        status: unable_to_verify
+
+  - id: C
+    name: "Exploration & Feedback-Loop Resistance"
+    items:
+      - id: C1
+        question: "What exploration strategy does the production ranker use (UCB-family, Thompson Sampling, epsilon-greedy, or a learned exploration policy)?"
+        data_required: "Model / algorithm documentation"
+        status: unable_to_verify
+      - id: C2
+        question: "Is there a disclosed, non-zero forced-exploration floor rho_min, and what is its value?"
+        data_required: "Model documentation"
+        status: verified_unsatisfied
+      - id: C3
+        question: "Does the platform log and report the rolling mean extremity (or outrage score) of recommended content over time, to detect drift?"
+        data_required: "Time-series impression logs"
+        status: unable_to_verify
+      - id: C4
+        question: "Is there evidence, from the recomputed rolling-extremity series, of monotonic drift with no reversion over multi-month windows, consistent with exploration-floor failure?"
+        data_required: "Long-horizon impression logs"
+        status: unable_to_verify
+
+  - id: D
+    name: "Estimator Calibration"
+    items:
+      - id: D1
+        question: "Is the engagement predictor's calibration (predicted vs. realized engagement rate) reported by subgroup, not only in aggregate?"
+        data_required: "Held-out evaluation data"
+        status: unable_to_verify
+      - id: D2
+        question: "Is the quality estimator Q_hat validated against an external ground truth (e.g., independent fact-check agreement rate) rather than only internal consistency?"
+        data_required: "External validation dataset"
+        status: unable_to_verify
+      - id: D3
+        question: "Is the outrage estimator O_hat validated against human-annotated samples, and is inter-annotator agreement reported?"
+        data_required: "Annotation study documentation"
+        status: unable_to_verify
+      - id: D4
+        question: "Are all three estimators re-validated on a defined cadence (e.g., quarterly) to detect model drift as language and topics evolve?"
+        data_required: "Model governance documentation"
+        status: unable_to_verify
+
+  - id: E
+    name: "Governance & Disclosure Cost"
+    items:
+      - id: E1
+        question: "Is the realized engagement cost of any quality or extremity constraint disclosed in absolute terms -- separately for regret and exposure -- not only as a qualitative claim of 'improvement'?"
+        data_required: "Public disclosure / requested filing"
+        status: verified_unsatisfied
+      - id: E2
+        question: "Is there an internal or external escalation path when a rolling-extremity audit exceeds the disclosed bound, and what is the documented response time?"
+        data_required: "Incident-response documentation"
+        status: unable_to_verify
+      - id: E3
+        question: "Does the platform offer users a non-profiled or engagement-agnostic feed option consistent with EU DSA Article 38, and what fraction of users are aware of and use it?"
+        data_required: "Product documentation / usage statistics"
+        status: verified_satisfied
+      - id: E4
+        question: "Are changes to lambda_Q, lambda_O, eps_max, or rho_min logged with effective dates, permitting before/after audit comparison?"
+        data_required: "Change-management logs"
+        status: unable_to_verify
+      - id: E5
+        question: "Is the audit methodology itself applied by a party independent of the platform's own ranking team, consistent with EU DSA Article 37's independent-audit requirement?"
+        data_required: "Organizational documentation"
+        status: unable_to_verify
